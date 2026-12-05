@@ -1,0 +1,42 @@
+{
+  "region": "us-east-1",
+  "request_timeout": "15s",
+  "concurrency_levels": [1, 5, 10, 25],
+  "payload_bytes": [256, 1024, 4096],
+  "warmup_requests": 3,
+  "requests_per_scenario": 20,
+  "cold_start_requests": 5,
+  "cold_start_gap": "15s",
+  "max_total_requests": 5000,
+  "stage02": {
+    "enabled": false,
+    "targets": [
+      {
+        "memory_mb": 512,
+        "base_url": "https://<FUNCTION_URL_512>/",
+        "log_group": "/aws/lambda/<project_name>-512mb"
+      },
+      {
+        "memory_mb": 1024,
+        "base_url": "https://<FUNCTION_URL_1024>/",
+        "log_group": "/aws/lambda/<project_name>-1024mb"
+      },
+      {
+        "memory_mb": 2048,
+        "base_url": "https://<FUNCTION_URL_2048>/",
+        "log_group": "/aws/lambda/<project_name>-2048mb"
+      }
+    ]
+  },
+  "stage03": {
+    "enabled": false,
+    "api_base_url": "https://<API_ENDPOINT>/",
+    "memory_mb": 1024,
+    "log_groups": {
+      "issuer": "/aws/lambda/<project_name>-issuer",
+      "authorizer_ed25519": "/aws/lambda/<project_name>-authorizer-ed25519",
+      "authorizer_mldsa65": "/aws/lambda/<project_name>-authorizer-mldsa65",
+      "api": "/aws/lambda/<project_name>-api"
+    }
+  }
+}

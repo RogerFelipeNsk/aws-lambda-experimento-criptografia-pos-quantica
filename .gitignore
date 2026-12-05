@@ -1,0 +1,57 @@
+# Secrets, credentials, and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*secret*
+*credentials*
+!.gitignore
+
+# AWS & OpenTofu / Terraform state and sensitive plans
+.terraform/
+.tofu/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl.bak
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Go build artifacts and binaries
+bin/
+dist/
+bootstrap
+*.zip
+*.test
+*.out
+coverage.txt
+coverage.html
+*.prof
+
+# Local benchmark/test raw dumps with potential account IDs or URLs
+**/results/raw/
+results/raw/
+*.local.json
+
+# Agent execution logs, tasks, status, and messages (local only; keep only reusable standards/templates)
+agents/messages/
+agents/status/
+agents/tasks/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

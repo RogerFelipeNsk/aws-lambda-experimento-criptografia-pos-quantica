@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars (gitignored) and adjust.
+# Never put credentials, account IDs, ARNs, private keys or real API URLs here.
+
+aws_region     = "us-east-1"
+project_name   = "pqc-apigw"
+lambda_memory_mb = 1024
+lambda_timeout_seconds = 10
+log_retention_days = 7
+
+# 0 = verify every request (experiment). Increase in production to cache authorizer results.
+authorizer_result_ttl_in_seconds = 0
+
+# Parameter names only. Create values with:
+#   go run ./cmd/keygen -put -overwrite
+# from go/03-apigw-lambda-authorizer (never commit key material).
+ssm_ed25519_private_key_param = "/pqc/apigw/ed25519/private"
+ssm_ed25519_public_key_param  = "/pqc/apigw/ed25519/public"
+ssm_mldsa65_private_key_param = "/pqc/apigw/mldsa65/private"
+ssm_mldsa65_public_key_param  = "/pqc/apigw/mldsa65/public"

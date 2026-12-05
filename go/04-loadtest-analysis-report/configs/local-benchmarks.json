@@ -1,0 +1,49 @@
+{
+  "source": "go/01-crypto-benchmark — make go-01-bench (testing.B count=5, mediana aproximada) e make go-01-run; HANDOFF 20261205-125251-agent-go-01-to-orchestrator-handoff.md",
+  "note": "Microbenchmarks locais em darwin/arm64. Nao sao Duration, Init Duration nem Max Memory Used da AWS Lambda. Nao misturar com as secoes B/C.",
+  "environment": {
+    "go": "go1.26.2",
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro (10 logical)",
+    "circl": "v1.6.5"
+  },
+  "sizes_bytes": {
+    "ed25519": {
+      "public_key": 32,
+      "private_key": 64,
+      "signature": 64,
+      "token_256": 437,
+      "token_1024": 1461,
+      "token_4096": 5557
+    },
+    "mldsa65": {
+      "public_key": 1952,
+      "private_key": 4032,
+      "signature": 3309,
+      "token_256": 4763,
+      "token_1024": 5787,
+      "token_4096": 9883
+    }
+  },
+  "latency_us_bench_median": {
+    "ed25519": {
+      "keygen": 16.1,
+      "sign_256": 20.0,
+      "sign_1024": 21.3,
+      "sign_4096": 25.5,
+      "verify_256": 43.7,
+      "verify_1024": 44.2,
+      "verify_4096": 46.4
+    },
+    "mldsa65": {
+      "keygen": 156,
+      "sign_256": 86.1,
+      "sign_1024": 548,
+      "sign_4096": 206,
+      "verify_256": 47.8,
+      "verify_1024": 48.8,
+      "verify_4096": 56.1
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .title { font-size: 22px; font-weight: 700; fill: #e6edf3; }
+  .subtitle { font-size: 13px; fill: #8b949e; }
+  .sec { font-size: 15px; font-weight: 600; fill: #e6edf3; }
+  .label { font-size: 12px; fill: #c9d1d9; }
+  .val { font-size: 12px; font-weight: 600; fill: #e6edf3; }
+  .muted { font-size: 11px; fill: #8b949e; }
+  .kpi-num { font-size: 26px; font-weight: 700; }
+  .kpi-lbl { font-size: 12px; fill: #8b949e; }
+</style>
+<rect width="1100" height="470" rx="12" fill="#0d1117"/>
+<rect x="1" y="1" width="1098" height="468" rx="12" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<text x="32" y="42" class="title">Etapa 04 — Simulação Financeira AWS (1M / 10M / 100M Requisições, ARM64)</text>
+<text x="32" y="64" class="subtitle">Premissas: us-east-1, ARM64, free tier excluído, Billed Duration real do CloudWatch (apigw_auth_post, 2026-12-05)</text>
+<rect x="460" y="30" width="12" height="12" rx="3" fill="#34d399"/>
+<text x="478" y="40" class="label">API Gateway ($1.00/M)</text>
+<rect x="649" y="30" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text x="667" y="40" class="label">DynamoDB WRU ($0.625/M)</text>
+<rect x="852" y="30" width="12" height="12" rx="3" fill="#38bdf8"/>
+<text x="870" y="40" class="label">Lambda Requests ($0.40/M)</text>
+<rect x="1069" y="30" width="12" height="12" rx="3" fill="#c084fc"/>
+<text x="1087" y="40" class="label">Lambda Compute (~$0.185/M)</text>
+<rect x="32" y="86" width="1036" height="336" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="54" y="118" class="sec">Composição do Custo Mensal — Caminho Autenticado (Authorizer + API + DynamoDB)</text>
+<text x="54" y="138" class="muted">Compute Lambda representa apenas 8.4% da fatura total → diferença de custo entre Ed25519 e ML-DSA-65 fica abaixo de 0.3%</text>
+<text x="54" y="194" class="val">1 Milhão req</text>
+<rect x="185" y="172" width="334" height="34" fill="#34d399" stroke="#0d1117" stroke-width="1.5"/>
+<text x="352" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">APIGW $1.00</text>
+<rect x="519" y="172" width="209" height="34" fill="#f59e0b" stroke="#0d1117" stroke-width="1.5"/>
+<text x="623" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">DDB $0.62</text>
+<rect x="728" y="172" width="133" height="34" fill="#38bdf8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="794" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">Req $0.40</text>
+<rect x="861" y="172" width="61" height="34" fill="#c084fc" stroke="#0d1117" stroke-width="1.5"/>
+<text x="939" y="194" class="val">$2.21</text>
+<text x="54" y="268" class="val">10 Milhões req</text>
+<rect x="185" y="246" width="334" height="34" fill="#34d399" stroke="#0d1117" stroke-width="1.5"/>
+<text x="352" y="267" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">APIGW $10.00</text>
+<rect x="519" y="246" width="209" height="34" fill="#f59e0b" stroke="#0d1117" stroke-width="1.5"/>
+<text x="623" y="267" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">DDB $6.25</text>
+<rect x="728" y="246" width="133" height="34" fill="#38bdf8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="794" y="267" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">Req $4.00</text>
+<rect x="861" y="246" width="61" height="34" fill="#c084fc" stroke="#0d1117" stroke-width="1.5"/>
+<text x="939" y="268" class="val">$22.10</text>
+<text x="54" y="342" class="val">100 Milhões req</text>
+<rect x="185" y="320" width="334" height="34" fill="#34d399" stroke="#0d1117" stroke-width="1.5"/>
+<text x="352" y="341" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">APIGW $100.00</text>
+<rect x="519" y="320" width="209" height="34" fill="#f59e0b" stroke="#0d1117" stroke-width="1.5"/>
+<text x="623" y="341" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">DDB $62.50</text>
+<rect x="728" y="320" width="133" height="34" fill="#38bdf8" stroke="#0d1117" stroke-width="1.5"/>
+<text x="794" y="341" text-anchor="middle" font-size="11" font-weight="700" fill="#0d1117">Req $40.00</text>
+<rect x="861" y="320" width="61" height="34" fill="#c084fc" stroke="#0d1117" stroke-width="1.5"/>
+<text x="939" y="342" class="val">$220.98</text>
+<text x="54" y="402" class="muted">Atenção: projeção ignora data transfer, CloudWatch Logs Insights e o custo fixo mensal do SSM Advanced tier (~$0.05/mês por parâmetro) exigido pela chave privada ML-DSA-65.</text>
+<text x="32" y="450" class="muted">Simulação financeira não é fatura real. Premissas completas e fórmulas auditáveis em go/04-loadtest-analysis-report/internal/pricing/calculator.go.</text>
+</svg>

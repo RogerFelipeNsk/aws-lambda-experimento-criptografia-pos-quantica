@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .title { font-size: 22px; font-weight: 700; fill: #e6edf3; }
+  .subtitle { font-size: 13px; fill: #8b949e; }
+  .sec { font-size: 15px; font-weight: 600; fill: #e6edf3; }
+  .label { font-size: 12px; fill: #c9d1d9; }
+  .val { font-size: 12px; font-weight: 600; fill: #e6edf3; }
+  .muted { font-size: 11px; fill: #8b949e; }
+  .kpi-num { font-size: 26px; font-weight: 700; }
+  .kpi-lbl { font-size: 12px; fill: #8b949e; }
+</style>
+<rect width="1100" height="520" rx="12" fill="#0d1117"/>
+<rect x="1" y="1" width="1098" height="518" rx="12" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<text x="32" y="42" class="title">Etapa 03 — API Gateway HTTP API v2 + Lambda Authorizer + DynamoDB</text>
+<text x="32" y="64" class="subtitle">CloudWatch real (1024 MB ARM64, us-east-1) + Orçamento do header Authorization (limite HTTP API v2 = 10.240 B)</text>
+<rect x="690" y="30" width="12" height="12" rx="3" fill="#38bdf8"/>
+<text x="708" y="40" class="label">Ed25519</text>
+<rect x="781" y="30" width="12" height="12" rx="3" fill="#c084fc"/>
+<text x="799" y="40" class="label">ML-DSA-65</text>
+<rect x="886" y="30" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text x="904" y="40" class="label">API / DynamoDB</text>
+<rect x="32" y="86" width="530" height="394" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="50" y="116" class="sec">CloudWatch Real por Função Lambda (1024 MB ARM64)</text>
+<text x="50" y="134" class="muted">Duration p50 / Billed média / Init p50 / Max Memory</text>
+<text x="50" y="174" class="val">Issuer (SSM privadas)</text>
+<text x="50" y="192" class="muted">Init p50: 216.7 ms | RAM: 40.4 MB</text>
+<rect x="225" y="160" width="39" height="15" rx="3" fill="#60a5fa"/>
+<text x="272" y="172" class="val">1.48 ms (p50)</text>
+<rect x="225" y="180" width="172" height="13" rx="3" fill="#60a5fa" fill-opacity="0.45"/>
+<text x="405" y="191" class="muted">6.52 ms (billed)</text>
+<text x="50" y="252" class="val">Authorizer Ed25519</text>
+<text x="50" y="270" class="muted">Init p50: 183.6 ms | RAM: 40.4 MB</text>
+<rect x="225" y="238" width="40" height="15" rx="3" fill="#38bdf8"/>
+<text x="273" y="250" class="val">1.53 ms (p50)</text>
+<rect x="225" y="258" width="154" height="13" rx="3" fill="#38bdf8" fill-opacity="0.45"/>
+<text x="387" y="269" class="muted">5.85 ms (billed)</text>
+<text x="50" y="330" class="val">Authorizer ML-DSA-65</text>
+<text x="50" y="348" class="muted">Init p50: 190.3 ms | RAM: 40.0 MB</text>
+<rect x="225" y="316" width="43" height="15" rx="3" fill="#c084fc"/>
+<text x="276" y="328" class="val">1.65 ms (p50)</text>
+<rect x="225" y="336" width="164" height="13" rx="3" fill="#c084fc" fill-opacity="0.45"/>
+<text x="397" y="347" class="muted">6.22 ms (billed)</text>
+<text x="50" y="408" class="val">API Protegida + DynamoDB</text>
+<text x="50" y="426" class="muted">Init p50: 97.5 ms | RAM: 42.7 MB</text>
+<rect x="225" y="394" width="124" height="15" rx="3" fill="#f59e0b"/>
+<text x="357" y="406" class="val">4.72 ms (p50)</text>
+<rect x="225" y="414" width="202" height="13" rx="3" fill="#f59e0b" fill-opacity="0.45"/>
+<text x="435" y="425" class="muted">7.64 ms (billed)</text>
+<rect x="586" y="86" width="482" height="394" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="604" y="116" class="sec">Header Authorization: Bearer &lt;token&gt; vs Limite 10 KB</text>
+<text x="604" y="134" class="muted">AWS real: ML-DSA-65 + 4 KB passou (431=0, 403=0), mas restam só 335 B!</text>
+<line x1="1000" y1="156" x2="1000" y2="432" stroke="#f87171" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="918" y="452" class="muted" fill="#f87171">Limite 10.240 B</text>
+<text x="604" y="182" class="label">Ed25519 · 256 B</text>
+<rect x="730" y="169" width="12" height="18" rx="4" fill="#38bdf8"/>
+<text x="748" y="182" class="val">459 B</text>
+<text x="604" y="226" class="label">Ed25519 · 1 KB</text>
+<rect x="730" y="213" width="39" height="18" rx="4" fill="#38bdf8"/>
+<text x="775" y="226" class="val">1,483 B</text>
+<text x="604" y="270" class="label">Ed25519 · 4 KB</text>
+<rect x="730" y="257" width="147" height="18" rx="4" fill="#38bdf8"/>
+<text x="883" y="270" class="val">5,579 B</text>
+<text x="604" y="314" class="label">ML-DSA-65 · 256 B</text>
+<rect x="730" y="301" width="126" height="18" rx="4" fill="#c084fc"/>
+<text x="862" y="314" class="val">4,785 B</text>
+<text x="604" y="358" class="label">ML-DSA-65 · 1 KB</text>
+<rect x="730" y="345" width="153" height="18" rx="4" fill="#c084fc"/>
+<text x="889" y="358" class="val">5,809 B</text>
+<text x="604" y="402" class="label">ML-DSA-65 · 4 KB</text>
+<rect x="730" y="389" width="261" height="18" rx="4" fill="#f87171"/>
+<text x="929" y="402" class="val">9,905 B</text>
+<text x="32" y="502" class="muted">Achado extra AWS: Chave privada ML-DSA-65 em Base64 = 5.376 B (&gt; 4.096 B do SSM Standard) → exigiu SSM Parameter Store Advanced tier.</text>
+</svg>

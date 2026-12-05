@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars (gitignored) and adjust.
+# Never put credentials, account IDs, ARNs, private keys or real Function URLs here.
+
+aws_region            = "us-east-1"
+project_name          = "pqc-token-api"
+memory_profiles       = [512, 1024, 2048]
+lambda_timeout_seconds = 10
+log_retention_days    = 7
+
+# Default experiment mode: ephemeral in-memory keys generated once per Lambda init.
+enable_ssm_key_source = false
+
+# Only used when enable_ssm_key_source = true. Create SecureString parameters
+# out-of-band; do not store key material in tfvars.
+ssm_ed25519_private_key_param = "/pqc/token-api/ed25519/private"
+ssm_mldsa65_private_key_param = "/pqc/token-api/mldsa65/private"
